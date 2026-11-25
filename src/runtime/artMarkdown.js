@@ -8,7 +8,7 @@ import { plainMarkdownToHtml } from "../../lib/runtime/index.js";
 const input = ARG;
 
 const LINK_REGEX =
-  /<(?<tag>\w+)\s+(handle|username)="(?<handle>[\w\.]+)"\s+\/>/gm;
+  /<(?<tag>\w+)\s+(handle|username)="(?<handle>[\w\._-]+)"\s+\/>/gm;
 
 /**
  * Given a store argument in ARG, format the markdown as HTML, applying any special transformations
