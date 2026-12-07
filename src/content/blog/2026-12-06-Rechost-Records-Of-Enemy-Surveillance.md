@@ -3,6 +3,8 @@ title: "Rechost: Records Of Enemy Surveillance"
 description: "This captures some of the feelings I like to evoke with my own photography. Very inspiring!"
 tags: ["rechost", "photography"]
 published: 1796612564
+mastodon: "https://social.treehouse.systems/@PolyWolf/117742801326920643"
+bluesky: "at://did:plc:bmuca5i6atczdbccgzeqwcl4/app.bsky.feed.post/3n42duztwo22p"
 ---
 
 <https://recordsofenemysurveillance.com/> (click the "digital evidence" link)
