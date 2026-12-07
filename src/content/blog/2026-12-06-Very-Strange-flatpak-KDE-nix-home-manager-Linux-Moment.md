@@ -3,6 +3,8 @@ title: "Very Strange flatpak + KDE + nix home-manager Linux Moment"
 description: "I hope by documenting this, I can help someone else out."
 tags: ["nix", "devops"]
 published: 1796612164
+mastodon: "https://social.treehouse.systems/@PolyWolf/117742775459658965"
+bluesky: "at://did:plc:bmuca5i6atczdbccgzeqwcl4/app.bsky.feed.post/3n42djbid5s2p"
 ---
 
 So!! Recently, I updated home-manager from 26.05 to 26.11, and it broke all the desktop applications I had installed on KDE using flatpak. This was a pain in the ass & a half to debug, so I hope by explaining everything very clearly can help someone else understand & fix this the same way I did.
