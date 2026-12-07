@@ -64,10 +64,13 @@ export const Base =
           ${
             extraHead?.asString().includes("og:image")
               ? ""
-              : html`<meta
-                  property="og:image"
-                  content="${`${SITE_URL}/apple-touch-icon.png`}"
-                />`
+              : html`
+                  <meta
+                    property="og:image"
+                    content="${`${SITE_URL}/apple-touch-icon.png`}"
+                  />
+                  <meta name="twitter:card" content="summary_large_image" />
+                `
           }
 
           <link rel="canonical" href="${canonicalUrl}" />
