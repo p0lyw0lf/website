@@ -3,6 +3,8 @@ title: "Nested `macro_rules!` in Rust"
 description: "Bringing death and destruction to a land that once knew only peace"
 tags: ["programming", "rust"]
 published: 1798249933
+mastodon: "https://social.treehouse.systems/@PolyWolf/117850108735567343"
+bluesky: "at://did:plc:bmuca5i6atczdbccgzeqwcl4/app.bsky.feed.post/3n5jyssicv22c"
 ---
 
 Just a quick one before the end of the year! I use this technique in a future post, but it's complex/self-contained enough to stand on its own.
