@@ -24,12 +24,15 @@ to expand into
 ```rust
 macro_rules! my_macro_inner {
     ($v:vis A) => {
+        #[derive(Debug)]
         $v struct A;
     };
     ($v:vis B) => {
+        #[derive(Debug)]
         $v struct B;
     };
     ($v:vis C) => {
+        #[derive(Debug)]
         $v struct C;
     };
 }
@@ -37,7 +40,7 @@ macro_rules! my_macro_inner {
 
 ignoring for now why exactly we'd want something like this (that's the future post).
 
-## This Isn't Possible With Standard Techniques
+## Using Standard Techniques
 
 Here's our first attempt at just splatting that second macro into the first:
 
@@ -46,6 +49,7 @@ macro_rules! my_macro_outer {
     ($($i:ident),*) => {
         macro_rules! my_macro_inner {
             $(($v:vis $i) => {
+                #[derive(Debug)]
                 $v struct $i;
             };)*
         }
@@ -53,11 +57,11 @@ macro_rules! my_macro_outer {
 }
 ```
 
-The problem is immediately apparent: inside the body of the inner macro, there's no way to know what's a substitution from the outer macro and what's a substitution from the inner macro!! In the line `$v inner $i;`, there's no syntax that says `$v` comes from the inner and `$i` comes from the outer. This is also a problem for the matching arms and any repetitions.
+> EDIT: i knew i should have tested, but [arya dradjica](https://bal-e.org/) [informed me](https://tech.lgbt/@bal4e/117859057540335842) this sort of thing does actually work ([rust playground](https://play.rust-lang.org/?version=stable&mode=debug&edition=2024&gist=5e84fe7e4cb616b17968037846fe5cdc))!! Rust's `macro_rules!` _are_ magic and _do_ parse nested macros natively, so the rest of this post is moot. It's still potentially interesting, so I've left it up with this correction.
 
-Rust macros, while quite powerful, unfortunately aren't magic. It'd be really hard to detect arbitrarily nested macros, so naturally that isn't supported :)
+There's one problem: we don't know what's a substitution from the outer macro and what's a substitution from the inner macro!! In the line `$v inner $i;`, there's no syntax that says `$v` comes from the inner and `$i` comes from the outer.
 
-Instead, we need some way to syntactically disambiguate "this is a variable from an outer macro" & "this is a variable in an inner macro". Unfortunately, Rust also doesn't support this natively: anything that comes after a dollar sign MUST be an identifier corresponding to a variable to substitute. Once inside the outer macro, there is no way to "escape" a dollar sign to produce a dollar sign for the inner macro.
+Instead, we'd like some way to syntactically disambiguate "this is a variable from an outer macro" & "this is a variable in an inner macro". Unfortunately, Rust doesn't support this natively: anything that comes after a dollar sign MUST be an identifier corresponding to a variable to substitute. Once inside the outer macro, there is no way to "escape" a dollar sign to produce a dollar sign for the inner macro.
 
 *VSauce sting plays* ...or is there?
 
@@ -89,6 +93,7 @@ macro_rules! my_macro_outer{
     ($($i:ident),* @dollar $D:tt) => {
         macro_rules! my_macro_inner {
             $(($D v:vis $i) => {
+                #[derive(Debug)]
                 $D v struct $i;
             };)*
         }
@@ -96,7 +101,7 @@ macro_rules! my_macro_outer{
 }
 ```
 
-The crucial loophole to makes this magic work is, even inside the outer macro, `$` can be the final token inside a recursive macro call[^final-token]. (This is a convenience so the macro user doesn't have to bring their own `$`). Then, we can use it just like any other variable substitution. The line from earlier now looks like `$D v struct $i;`, and it's much more apparent (to Rust's macro interpreter, at least) that `$i` is a substitution from the outer macro, and `$D v` is a substitution from the inner macro (because `$D` gets expanded to `$` in the outer macro's pass).
+The crucial loophole to makes this magic work is, even inside the outer macro, `$` can be the final token inside a recursive macro call[^final-token]. (This is a convenience so the macro user doesn't have to bring their own `$`). Then, we can use it just like any other variable substitution. The line from earlier now looks like `$D v struct $i;`, and it's much more apparent that `$i` is a substitution from the outer macro, and `$D v` is a substitution from the inner macro (because `$D` gets expanded to `$` in the outer macro's pass).
 
 That's really all there is to it!! Told ya it'd be short, until next time, merry christmas :3
 
