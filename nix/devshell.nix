@@ -8,6 +8,7 @@ pkgs.mkShell {
     # For building
     minhtml
     typst
+    imagemagick
     driver # custom
     driver-comrak # custom
 

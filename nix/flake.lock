@@ -10,11 +10,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794841757,
-        "narHash": "sha256-ZHCryKurf6Rq6ucOxl9+bf4HFYYFHcCtp8htU2+QVzQ=",
+        "lastModified": 1794871201,
+        "narHash": "sha256-wcYWNW78kxp3Uq/xGu7IDBsPIVsWQpv4aMWvncvGW6A=",
         "ref": "refs/heads/main",
-        "rev": "5a93b0bf8c67bc10ce83bdf9edfe7b49af3ea278",
-        "revCount": 299,
+        "rev": "e21723121e1306e14ab652675ed26cdc9ec805c5",
+        "revCount": 302,
         "type": "git",
         "url": "https://git.sr.ht/~polywolf/driver"
       },
@@ -43,11 +43,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1794537146,
-        "narHash": "sha256-Wpz/7x/YWnDIBu7yj6ixe8j6fIMsidd9Y+o1PqPF3iM=",
+        "lastModified": 1798465808,
+        "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d5cc6833999746cffdfe0598f7bc801a57b887a9",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
         "type": "github"
       },
       "original": {
