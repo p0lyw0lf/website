@@ -3,6 +3,8 @@ title: "Last Bandcamp Friday Of The Year (i missed it) (#11)"
 description: "Listening to some more albums before 2026 ends"
 tags: ["reviews", "music"]
 published: 1798761128
+mastodon: "https://social.treehouse.systems/@PolyWolf/117883609861208517"
+bluesky: "at://did:plc:bmuca5i6atczdbccgzeqwcl4/app.bsky.feed.post/3n5yuvdqolc2j"
 ---
 
 I meant to post this before the Bandcamp Friday that happened this month, but I missed the deadline, so instead I'm posting it now at the last possible minute before the month (nay year) ends proper.
